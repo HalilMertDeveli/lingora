@@ -133,30 +133,31 @@ class Palette {
     return h.withSaturation(s).withLightness(isDark ? 0.68 : 0.42).toColor();
   }
 
-  /// Calm, warm look for students and professionals: a tea house in the
-  /// morning. Tea red / amber for actions and right answers, İznik navy for
-  /// wrong ones (never alarm red), cream paper behind everything.
+  /// Calm, bright look for students and professionals: a white Istanbul
+  /// morning on the Bosphorus. Bosphorus blue for actions, sea green for
+  /// right answers, coral for wrong ones, simit orange for streak and XP,
+  /// white behind everything. The host is the seagull (Martı).
   static const adultLight = Palette(
     kid: false,
     brightness: Brightness.light,
-    primary: Color(0xFFA63F1B),
+    primary: Color(0xFF1B5E9E),
     onPrimary: Colors.white,
-    accent: Color(0xFFC07812),
-    accentBg: Color(0xFFFBEFD9),
-    success: Color(0xFF9A4513),
-    successBg: Color(0xFFF8E8D6),
-    error: Color(0xFF284A86),
-    errorBg: Color(0xFFE7EDF7),
-    streak: Color(0xFFD5611D),
-    xp: Color(0xFFC07812),
-    info: Color(0xFF24508F),
-    ink: Color(0xFF2A1E16),
-    muted: Color(0xFF75665A),
-    line: Color(0xFFE8DCCA),
-    surface: Color(0xFFF4ECDF),
-    card: Color(0xFFFFFCF7),
-    background: Color(0xFFFAF4EA),
-    edge: Color(0xFFDCCBB3),
+    accent: Color(0xFFB5640B),
+    accentBg: Color(0xFFFDF1E2),
+    success: Color(0xFF0E7064),
+    successBg: Color(0xFFE6F4F1),
+    error: Color(0xFFB03A27),
+    errorBg: Color(0xFFFBEAE6),
+    streak: Color(0xFFD06F12),
+    xp: Color(0xFFB5640B),
+    info: Color(0xFF1B5E9E),
+    ink: Color(0xFF0E2236),
+    muted: Color(0xFF55667A),
+    line: Color(0xFFE2E9F0),
+    surface: Color(0xFFF2F6FA),
+    card: Colors.white,
+    background: Colors.white,
+    edge: Color(0xFFD5DFE9),
   );
 
   /// The tea house at night: dark walnut, tea-in-lamplight amber, pale navy.

@@ -96,8 +96,8 @@ void main() {
         ],
       });
       expect(unit.theme, isNull);
-      expect(themeOf(unit).tea, isTrue);
-      expect(nodeInvite(NodeType.lesson), 'Hadi, bir çay daha!');
+      expect(themeOf(unit).id, defaultThemeId);
+      expect(nodeInvite(NodeType.lesson), 'Bir iskele daha, hadi!');
     });
 
     test('a unit tells its topic as a story: each step has the next object', () {

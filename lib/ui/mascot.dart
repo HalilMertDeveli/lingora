@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../theme.dart';
 import 'motion.dart';
@@ -10,8 +11,16 @@ import 'shop_visuals.dart';
 enum Mood { idle, happy, cheer, sad, think, calm, joy, wave }
 
 /// The Çaycı Dayı artwork (owner-supplied; source SVG next to it, see
-/// docs/assets.md).
+/// docs/assets.md). Still the launcher icon; the adult host is now Martı.
 const mascotAsset = 'assets/mascot/cayci_dayi.png';
+
+/// Martı, the Bosphorus seagull: the adult host's pose for each mood.
+String martiPose(Mood mood) =>
+    'assets/mascot/marti${switch (mood) {
+      Mood.happy || Mood.joy || Mood.cheer || Mood.wave => '_sevinc',
+      Mood.sad => '_uzgun',
+      Mood.idle || Mood.think || Mood.calm => '',
+    }}.svg';
 
 /// The two hosts. Adult mode: Çaycı Dayı, small and still (or nothing when
 /// [decorative]). Çocuk modu: Pofuduk, the orange cushion, big and animated,
@@ -106,15 +115,13 @@ class _DayiState extends State<Dayi> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     final s = widget.size;
-    final image = Image.asset(
-      mascotAsset,
+    final image = SvgPicture.asset(
+      martiPose(widget.mood),
       width: s,
       height: s,
       fit: BoxFit.contain,
-      filterQuality: FilterQuality.medium,
-      gaplessPlayback: true,
-      semanticLabel: 'Çaycı Dayı',
-      errorBuilder: (_, _, _) => SizedBox(width: s, height: s),
+      semanticsLabel: 'Martı',
+      placeholderBuilder: (_) => SizedBox(width: s, height: s),
     );
     // The Çaycı Dayı accessory bought in the Mağaza, if one is worn.
     final accessory = MascotOutfitScope.of(context);

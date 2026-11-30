@@ -584,7 +584,7 @@ void main() {
 }
 
 /// The invite over each playable lesson (Çaycı Dayı's "bir çay daha").
-const sentenceCaseStart = 'Hadi, bir çay daha!';
+const sentenceCaseStart = 'Bir iskele daha, hadi!';
 
 Future<SharedPreferences> _prefs(Map<String, Object> values) async {
   SharedPreferences.setMockInitialValues(values);

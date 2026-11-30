@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../data/listening.dart';
 import '../data/topic_themes.dart';
@@ -464,13 +465,15 @@ class _TeaInviteState extends State<TeaInvite> with SingleTickerProviderStateMix
               children: [
                 ClipRRect(
                   borderRadius: BorderRadius.circular(9),
-                  child: Image.asset(
-                    kid ? pofudukAvatar : mascotAsset,
-                    width: 28,
-                    height: 28,
-                    filterQuality: FilterQuality.medium,
-                    errorBuilder: (_, _, _) => const SizedBox(width: 28, height: 28),
-                  ),
+                  child: kid
+                      ? Image.asset(
+                          pofudukAvatar,
+                          width: 28,
+                          height: 28,
+                          filterQuality: FilterQuality.medium,
+                          errorBuilder: (_, _, _) => const SizedBox(width: 28, height: 28),
+                        )
+                      : SvgPicture.asset(martiPose(Mood.idle), width: 28, height: 28),
                 ),
                 const SizedBox(width: 8),
                 Flexible(
