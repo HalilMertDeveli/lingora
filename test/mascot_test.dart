@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lingora/data/app_settings.dart';
-import 'package:lingora/data/break_reminder.dart';
 import 'package:lingora/data/catalog.dart';
 import 'package:lingora/data/progress.dart';
 import 'package:lingora/screens/lesson_result_screen.dart';
@@ -161,9 +160,6 @@ void main() {
         expect(find.byKey(const ValueKey('pofuduk-cheer')), findsOneWidget);
         await _pump(tester, const StreakCelebrationScreen(streak: 4), mode: mode);
         expect(find.byKey(const ValueKey('pofuduk-happy')), findsOneWidget);
-        await _pump(tester, const BreakReminderScreen(), mode: mode);
-        expect(find.text('Kısa bir çay molası?'), findsOneWidget);
-        expect(find.byKey(const ValueKey('pofuduk-calm')), findsOneWidget);
       });
     }
 
@@ -178,15 +174,6 @@ void main() {
         expect(find.byType(Pofuduk), mode == AppMode.kid ? findsOneWidget : findsNothing);
       });
     }
-  });
-
-  test('BreakTracker suggests a break after 3 lessons or 20 minutes', () {
-    final t = BreakTracker();
-    expect(t.recordLesson(const Duration(minutes: 3)), isFalse);
-    expect(t.recordLesson(const Duration(minutes: 3)), isFalse);
-    expect(t.recordLesson(const Duration(minutes: 3)), isTrue);
-    expect(t.recordLesson(const Duration(minutes: 3)), isFalse, reason: 'counters restart');
-    expect(t.recordLesson(const Duration(minutes: 18)), isTrue);
   });
 
   test('mascot orange is readable in every palette', () {

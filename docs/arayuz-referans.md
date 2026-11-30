@@ -166,7 +166,7 @@ Referansta bölüm seçimi ayrı bir ekranda yapılıyor. Çenebaz'daki bölüm 
   3. **Seri** (`StreakCelebrationScreen`), seri bugün uzadıysa gösteriliyor:
      - Alev pop-in ile çıkıyor; sayaç dünkü değerden bugüne sayıyor.
      - Son yedi günün noktaları sırayla yanıyor (90 ms arayla).
-  4. Mevcut **çay molası** ve kapatılabilir paywall adımları zincirin sonunda kalıyor.
+  4. Kapatılabilir paywall adımı zincirin sonunda kalıyor (çay molası ekranı kaldırıldı).
   - Konfeti kendi `CustomPainter`'ımızla çiziliyor (`ConfettiPainter`):
     - 110 parça kâğıt ekranın üst üçte birinden fırlıyor, hava sürtünmesiyle yavaşlıyor, düşerken dönüyor.
     - Parçalar en ve boy daralarak takla atıyor. Şekiller şerit, kare ve nokta; renkler aktif paletten geliyor.

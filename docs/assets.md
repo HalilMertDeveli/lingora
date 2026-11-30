@@ -25,7 +25,7 @@ gövde arasındaki kapalı beyaz boşluklar da silindi, göz akları korundu; k�
 | `assets/mascot/pofuduk_gozluk.png` | `maskot/05` gözlüklü | Ders sonu kutlaması (iki mod), `Mood.cheer` |
 | `assets/mascot/pofuduk_dans.png` | `maskot/07` dans eden | Seri kutlaması (iki mod), Çocuk modu doğru cevap |
 | `assets/mascot/pofuduk_isaret.png` | `maskot/08` yukarı işaret eden | Çocuk modu düşünme / ipucu, yol kenarı |
-| `assets/mascot/pofuduk_meditasyon.png` | `maskot/13` meditasyon | Çay molası (iki mod), `Mood.calm` |
+| `assets/mascot/pofuduk_meditasyon.png` | `maskot/13` meditasyon | Hata hatırlatması ve boş ekranlar (iki mod), `Mood.calm` |
 | `assets/flags/gb.png`, `us.png` | `bayraklar/15`, `20` | Kurs çekmecesi aksan seçimi, kurs bayrağı, misafir kartı |
 | `assets/flags/es.png`, `fr.png` | `bayraklar/21`, `18` | Misafir kartı; karşılamada "Yakında" dilleri |
 | `assets/flags/in.png`, `pk.png`, `sa.png` | `bayraklar/19`, `17`, `16` | Turizm İngilizcesi "Misafirlerin nereden geliyor?" kartı |
@@ -49,7 +49,7 @@ Bayraklar 3:2 ortadan kırpılıp 120×80 yapıldı.
 taşıdığı için açık ve koyu temada aynı görünür.
 
 **Pofuduk** (`Pofuduk`): Çocuk modunun ana karakteri. Her `Mood` için ayrı poz (`pofudukPose`), hareket poza uyar
-(neşede zıplayıp jelibon gibi ezilme, meditasyonda süzülme, selamda sallanma). Karşılama, kutlama ve mola
+(neşede zıplayıp jelibon gibi ezilme, meditasyonda süzülme, selamda sallanma). Karşılama, kutlama ve hatırlatma
 anlarında iki modda da görünür.
 
 ## Uygulama ikonu
