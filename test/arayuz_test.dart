@@ -76,22 +76,6 @@ void main() {
       expect(node(0).state, NodeState.done);
       expect(node(2).state, NodeState.active);
       expect(node(3).state, NodeState.locked);
-      // Full glass with a gold rim, half glass, empty glass.
-      TeaGlassPainter glass(int i) => tester
-          .widgetList<CustomPaint>(
-            find.descendant(
-              of: find.byKey(Key('path-node-${nodes[i].id}')),
-              matching: find.byType(CustomPaint),
-            ),
-          )
-          .map((c) => c.painter)
-          .whereType<TeaGlassPainter>()
-          .single;
-      expect(glass(0).level, glassLevel(NodeState.done));
-      expect(glass(0).goldRim, isTrue);
-      expect(glass(2).level, closeTo(0.5, 0.05));
-      expect(glass(3).level, 0);
-      expect(glass(3).dim, isTrue);
       expect(find.byKey(const Key('active-glow')), findsOneWidget);
       expect(find.byKey(Key('tea-invite-${nodes[2].id}')), findsOneWidget);
       expect(find.text(nodeInvite(nodes[2].type)), findsOneWidget);
@@ -257,9 +241,10 @@ void main() {
       expect(softRetries, contains(tester.widget<Text>(find.byKey(const Key('feedback-soft'))).data));
       final box = tester.widget<Container>(find.byKey(const Key('feedback-wrong')));
       expect((box.decoration! as BoxDecoration).color, Brand.errorBg);
-      // Wrong answers are navy, never alarm red.
-      final navy = HSLColor.fromColor(Brand.error);
-      expect(navy.hue, inInclusiveRange(200, 240));
+      // Wrong answers are a soft coral in the white Istanbul palette, never alarm red.
+      final coral = HSLColor.fromColor(Brand.error);
+      expect(coral.hue, inInclusiveRange(0, 15));
+      expect(coral.saturation, lessThan(0.7));
     });
 
     testWidgets('feedback panel slides up from below', (tester) async {
@@ -292,7 +277,7 @@ void main() {
 
     testWidgets('a lesson shows the check bar, then the panel after Kontrol et', (tester) async {
       await pumpApp(tester, {'progress_v1': _progress()});
-      await tester.tap(find.text('Hadi, bir çay daha!'));
+      await tester.tap(find.text('Bir iskele daha, hadi!'));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('check-bar')), findsOneWidget);
       expect(find.byKey(const Key('session-progress')), findsOneWidget);
@@ -388,7 +373,7 @@ void main() {
         Column(
           children: [
             const Expanded(child: TeaCelebration(child: SizedBox.expand())),
-            TeaInvite(label: 'Hadi, bir çay daha!', color: Colors.orange, onTap: () {}),
+            TeaInvite(label: 'Bir iskele daha, hadi!', color: Colors.orange, onTap: () {}),
             TeaNode(type: NodeType.lesson, state: NodeState.active, color: Colors.orange, onTap: () {}),
             const Steam(),
             SessionHeader(progress: 0.5, color: Colors.green, onClose: () {}),

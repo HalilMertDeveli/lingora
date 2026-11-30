@@ -169,7 +169,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('Selamlaşma'), findsOneWidget);
-    await tester.tap(find.text('Hadi, bir çay daha!'));
+    await tester.tap(find.text('Bir iskele daha, hadi!'));
     await tester.pumpAndSettle();
     expect(find.text('“merhaba” hangisi?'), findsOneWidget);
   });

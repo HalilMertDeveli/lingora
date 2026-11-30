@@ -13,19 +13,18 @@ import 'motion.dart';
 /// Answers in a row from which the progress bar and header celebrate.
 const comboThreshold = 3;
 
-/// Turkish praise for a right answer: tea-house lines ("tavşan kanı" is the
-/// deep red of perfectly brewed tea) and the way friends cheer each other on
-/// ("helal koçuma"). Rotated so the same line does not come twice in a row.
+/// Turkish praise for a right answer: Istanbul lines (the ferry, the simit,
+/// the seagull) and the way friends cheer each other on ("helal koçuma"). Rotated so the same line does not come twice in a row.
 const teaPraises = [
   'Şıkır şıkır!',
   'Helal olsun!',
-  'Tavşan kanı gibi!',
+  'Vapuru yakaladın!',
   'Helal koçuma!',
-  'Demi tam oturdu!',
+  'Boğaz gibi berrak!',
   'Eline sağlık!',
   'Tıkır tıkır!',
   'Yürü be!',
-  'Aferin, çayı hak ettin!',
+  'Simidi hak ettin!',
   'On ikiden vurdun!',
   'Maşallah!',
   'Döktürdün!',
@@ -35,13 +34,13 @@ const teaPraises = [
   'Helal be!',
   'Tam isabet!',
   'Gözünü seveyim!',
-  'Bir çay da benden!',
+  'Bir simit de benden!',
   'Kaptın işi!',
   'Vay canına!',
   'Aslanım benim!',
   'İşte bu!',
   'Ağzına sağlık!',
-  'Kraldan bir tane daha!',
+  'Martı gibi süzüldün!',
   'Bu iş sende!',
 ];
 

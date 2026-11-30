@@ -560,7 +560,7 @@ class LanePainter extends CustomPainter {
 /// Places the sections walk through: Bölüm 1 is the neighbourhood, 2 the
 /// bazaar, 3 the ferry, and so on.
 enum District {
-  mahalle('Mahalle'),
+  mahalle('İstanbul'),
   carsi('Çarşı'),
   vapur('Vapur'),
   ofis('Ofis'),
@@ -601,24 +601,95 @@ class DistrictPainter extends CustomPainter {
         canvas.drawCircle(Offset(x, h * 0.28), h * 0.13, Paint()..color = teaGold.withValues(alpha: 0.7));
     switch (district) {
       case District.mahalle:
-        sun(w * 0.85);
-        for (var i = 0; i < 6; i++) {
-          final x = i * w / 5.5;
-          final bw = w / 7, bh = h * (0.36 + (i % 3) * 0.1);
-          canvas.drawRect(Rect.fromLTWH(x, ground - bh, bw, bh), f..color = i.isEven ? c1 : c2);
-          canvas.drawPath(
+        // Istanbul from the water: Galata, a domed mosque with minarets, the
+        // bridge, a seagull and the Bosphorus.
+        sun(w * 0.88);
+        final line = Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.6
+          ..strokeCap = StrokeCap.round
+          ..color = ink;
+        // Galata tower.
+        final gx = w * 0.08, gw = w * 0.05, gh = h * 0.5;
+        canvas
+          ..drawRect(Rect.fromLTWH(gx, ground - gh, gw, gh), f..color = c2)
+          ..drawPath(
             Path()
-              ..moveTo(x - 3, ground - bh)
-              ..lineTo(x + bw / 2, ground - bh - h * 0.14)
-              ..lineTo(x + bw + 3, ground - bh)
+              ..moveTo(gx - 2, ground - gh)
+              ..lineTo(gx + gw / 2, ground - gh - h * 0.2)
+              ..lineTo(gx + gw + 2, ground - gh)
               ..close(),
-            f..color = ink,
+            f..color = c1,
           );
-          canvas.drawRect(
-            Rect.fromLTWH(x + bw * 0.35, ground - bh * 0.6, bw * 0.3, bh * 0.25),
-            f..color = teaGold,
+        // Mosque: dome, two half domes, two minarets.
+        final mx = w * 0.3, mw = w * 0.2, wall = ground - h * 0.18;
+        canvas
+          ..drawRect(Rect.fromLTWH(mx, wall, mw, h * 0.18), f..color = c2)
+          ..drawArc(
+            Rect.fromLTWH(mx + mw * 0.15, wall - mw * 0.35, mw * 0.7, mw * 0.7),
+            pi,
+            pi,
+            true,
+            f..color = c1,
+          )
+          ..drawArc(
+            Rect.fromLTWH(mx - mw * 0.05, wall - mw * 0.15, mw * 0.35, mw * 0.3),
+            pi,
+            pi,
+            true,
+            f..color = c2,
+          )
+          ..drawArc(
+            Rect.fromLTWH(mx + mw * 0.7, wall - mw * 0.15, mw * 0.35, mw * 0.3),
+            pi,
+            pi,
+            true,
+            f..color = c2,
           );
+        for (final x in [mx - w * 0.02, mx + mw + w * 0.02]) {
+          canvas
+            ..drawRect(Rect.fromLTWH(x - 2, ground - h * 0.55, 4, h * 0.55), f..color = c1)
+            ..drawPath(
+              Path()
+                ..moveTo(x - 3, ground - h * 0.55)
+                ..lineTo(x, ground - h * 0.68)
+                ..lineTo(x + 3, ground - h * 0.55)
+                ..close(),
+              f..color = c1,
+            );
         }
+        // Bridge: two towers and the cable.
+        final b1 = w * 0.62, b2 = w * 0.92, deck = ground - h * 0.16, top = ground - h * 0.48;
+        canvas
+          ..drawLine(Offset(w * 0.56, deck), Offset(w, deck), line)
+          ..drawLine(Offset(b1, deck), Offset(b1, top), line)
+          ..drawLine(Offset(b2, deck), Offset(b2, top), line)
+          ..drawPath(
+            Path()
+              ..moveTo(w * 0.56, deck - h * 0.12)
+              ..lineTo(b1, top)
+              ..quadraticBezierTo((b1 + b2) / 2, deck + h * 0.02, b2, top)
+              ..lineTo(w, deck - h * 0.1),
+            line,
+          );
+        // A seagull.
+        canvas.drawPath(
+          Path()
+            ..moveTo(w * 0.47, h * 0.28)
+            ..quadraticBezierTo(w * 0.49, h * 0.2, w * 0.51, h * 0.28)
+            ..quadraticBezierTo(w * 0.53, h * 0.2, w * 0.55, h * 0.28),
+          line,
+        );
+        // The Bosphorus.
+        final water = Path()..moveTo(0, ground);
+        for (var x = 0.0; x <= w; x += 8) {
+          water.lineTo(x, ground + sin(x / 9) * 1.5);
+        }
+        water
+          ..lineTo(w, h)
+          ..lineTo(0, h)
+          ..close();
+        canvas.drawPath(water, f..color = p.info.withValues(alpha: 0.35));
       case District.carsi:
         for (var i = 0; i < 7; i++) {
           final x = i * w / 6.2;

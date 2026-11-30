@@ -1157,15 +1157,29 @@ class _DailyGoalCard extends ConsumerWidget {
       onTap: () => showDailyGoalSheet(context, ref),
       child: Row(
         children: [
-          // The day's glass fills up with the daily goal.
-          CustomPaint(
+          // The day's ring closes with the daily goal.
+          SizedBox(
             key: const Key('daily-glass'),
-            size: const Size(34, 44),
-            painter: TeaGlassPainter(
-              level: ratio,
-              color: Brand.primary,
-              palette: Brand.palette,
-              goldRim: ratio >= 1,
+            width: 40,
+            height: 40,
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                SizedBox.expand(
+                  child: CircularProgressIndicator(
+                    value: ratio,
+                    strokeWidth: 5,
+                    strokeCap: StrokeCap.round,
+                    color: ratio >= 1 ? Brand.success : Brand.primary,
+                    backgroundColor: Brand.surface,
+                  ),
+                ),
+                Icon(
+                  ratio >= 1 ? Icons.check_rounded : Icons.flag_rounded,
+                  size: 18,
+                  color: ratio >= 1 ? Brand.success : Brand.primary,
+                ),
+              ],
             ),
           ),
           const SizedBox(width: 12),

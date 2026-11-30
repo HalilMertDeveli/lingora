@@ -191,7 +191,7 @@ void main() {
   group('kaldığın yerden devam', () {
     testWidgets('a lesson killed in the background reopens at the same question', (tester) async {
       await _start(tester, {'progress_v1': _onboarded});
-      await tester.tap(find.text('Hadi, bir çay daha!'));
+      await tester.tap(find.text('Bir iskele daha, hadi!'));
       await tester.pumpAndSettle();
       expect((await _record())!.lesson!.pos, 0, reason: 'saved as soon as it opens');
 
@@ -232,7 +232,7 @@ void main() {
 
     testWidgets('killed while the answer feedback shows: the next question opens', (tester) async {
       await _start(tester, {'progress_v1': _onboarded});
-      await tester.tap(find.text('Hadi, bir çay daha!'));
+      await tester.tap(find.text('Bir iskele daha, hadi!'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('hello'));
       await tester.pump();
@@ -247,7 +247,7 @@ void main() {
 
     testWidgets('quitting with X removes the record', (tester) async {
       await _start(tester, {'progress_v1': _onboarded});
-      await tester.tap(find.text('Hadi, bir çay daha!'));
+      await tester.tap(find.text('Bir iskele daha, hadi!'));
       await tester.pumpAndSettle();
       expect(await _saved(), isNotNull);
       await tester.tap(find.byIcon(Icons.close));

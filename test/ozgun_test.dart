@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lingora/data/app_settings.dart';
 import 'package:lingora/screens/section_header.dart';
@@ -22,14 +23,19 @@ void main() {
     expect(District.of(9), District.mahalle);
   });
 
-  test('palettes: cream paper, tea for right answers, İznik navy for wrong ones', () {
-    for (final p in [Palette.adultLight, Palette.adultDark, Palette.kidLight, Palette.kidDark]) {
+  test('palettes: white Istanbul for adults; tea and İznik navy in the other palettes', () {
+    // Adult light: white ground, Bosphorus blue actions, sea green right, coral wrong.
+    final a = Palette.adultLight;
+    expect(a.background, Colors.white);
+    expect(HSLColor.fromColor(a.primary).hue, inInclusiveRange(200, 220), reason: 'Bosphorus blue');
+    expect(HSLColor.fromColor(a.success).hue, inInclusiveRange(160, 180), reason: 'sea green');
+    expect(HSLColor.fromColor(a.error).hue, inInclusiveRange(0, 15), reason: 'coral');
+    for (final p in [Palette.adultDark, Palette.kidLight, Palette.kidDark]) {
       final tea = HSLColor.fromColor(p.success).hue;
       final navy = HSLColor.fromColor(p.error).hue;
       expect(tea, inInclusiveRange(10, 40), reason: 'tea / amber ${p.brightness} kid=${p.kid}');
       expect(navy, inInclusiveRange(200, 240), reason: 'navy ${p.brightness} kid=${p.kid}');
     }
-    expect(HSLColor.fromColor(Palette.adultLight.background).hue, inInclusiveRange(25, 50), reason: 'cream');
     // Çocuk modu is livelier than the adult palette.
     expect(
       HSLColor.fromColor(Palette.kidLight.primary).saturation,
@@ -60,16 +66,21 @@ void main() {
         });
         final host = find.byKey(const Key('path-mascot'));
         expect(host, findsWidgets);
-        final images = tester
-            .widgetList<Image>(find.descendant(of: host.first, matching: find.byType(Image)))
-            .map((i) => (i.image as AssetImage).assetName);
-        expect(images.single, mode == 'kid' ? contains('pofuduk') : contains('cayci_dayi'));
-        final invite = tester
-            .widgetList<Image>(
-              find.descendant(of: find.byKey(const Key('tea-invite-u1l1')), matching: find.byType(Image)),
-            )
-            .map((i) => (i.image as AssetImage).assetName);
-        expect(invite.single, mode == 'kid' ? contains('pofuduk_avatar') : contains('cayci_dayi'));
+        final invite = find.byKey(const Key('tea-invite-u1l1'));
+        if (mode == 'kid') {
+          final images = tester
+              .widgetList<Image>(find.descendant(of: host.first, matching: find.byType(Image)))
+              .map((i) => (i.image as AssetImage).assetName);
+          expect(images.single, contains('pofuduk'));
+          final face = tester
+              .widgetList<Image>(find.descendant(of: invite, matching: find.byType(Image)))
+              .map((i) => (i.image as AssetImage).assetName);
+          expect(face.single, contains('pofuduk_avatar'));
+        } else {
+          // Adult mode: Martı, the seagull, by the lane and in the invite.
+          expect(find.descendant(of: host.first, matching: find.bySemanticsLabel('Martı')), findsOneWidget);
+          expect(find.descendant(of: invite, matching: find.byType(SvgPicture)), findsOneWidget);
+        }
       });
     }
 
