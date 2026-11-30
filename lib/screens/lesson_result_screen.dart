@@ -581,40 +581,6 @@ class _QuestBarState extends State<_QuestBar> {
   }
 }
 
-/// Gentle break reminder after a run of lessons (see BreakTracker): Pofuduk
-/// meditates and offers a tea break (both modes); never blocks learning.
-class BreakReminderScreen extends StatelessWidget {
-  const BreakReminderScreen({super.key, this.onContinue});
-  final VoidCallback? onContinue;
-
-  @override
-  Widget build(BuildContext context) => Scaffold(
-    key: const Key('break-reminder'),
-    body: SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          children: [
-            const Spacer(),
-            Pofuduk(mood: Mood.calm, size: Brand.isKid ? 170 : 140),
-            const SizedBox(height: 12),
-            Text('Kısa bir çay molası?', style: Theme.of(context).textTheme.headlineSmall),
-            const SizedBox(height: 10),
-            Text(
-              'Art arda birkaç ders yaptın, harika!\n'
-              'Birkaç dakika gözlerini dinlendir, bir çay iç; öğrendiklerin yerine otursun.',
-              textAlign: TextAlign.center,
-              style: TextStyle(color: Brand.muted, fontSize: 16, height: 1.4),
-            ),
-            const Spacer(),
-            PressableButton(label: 'TAMAM', onPressed: onContinue ?? () => Navigator.of(context).pop()),
-          ],
-        ),
-      ),
-    ),
-  );
-}
-
 /// Shown when a unit test ends below the pass mark.
 class TestFailedScreen extends StatelessWidget {
   const TestFailedScreen({

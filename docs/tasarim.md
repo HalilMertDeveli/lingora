@@ -149,7 +149,7 @@ PR #26 arayüzü referans uygulamaya fazla benzetmişti. Bu bölüm Çenebaz'ın
 **İki maskot** (`lib/ui/mascot.dart`):
 - Yetişkin modu: Çaycı Dayı (`Dayi`) ana sunucu, küçük ve hareketsiz.
 - Çocuk modu: Pofuduk (`Pofuduk`) ana karakter; her ruh hâlinin kendi pozu var (`pofudukPose`).
-- İki modda da Pofuduk görünür: karşılama (`Mood.wave`, el sallayan), kutlama (`Mood.cheer`, gözlüklü), seri (`Mood.happy`, dans eden), çay molası (`Mood.calm`, meditasyon).
+- İki modda da Pofuduk görünür: karşılama (`Mood.wave`, el sallayan), kutlama (`Mood.cheer`, gözlüklü), seri (`Mood.happy`, dans eden), hata hatırlatması ve boş ekranlar (`Mood.calm`, meditasyon).
 - Çocuk modu profil avatarı Pofuduk'un kare yüzü (`pofudukAvatar`), giriş ekranı çizimi telefonlu Pofuduk (`pofudukAccount`).
 
 **Bayraklar**: kurs çekmecesinde sesli okuma aksanı (ABD / Birleşik Krallık, `Accent`); Turizm İngilizcesi yolunda "Misafirlerin nereden geliyor?" kartı (`GuestFlagsCard`); karşılamadaki "Yakında" dilleri (İspanyolca, Fransızca).

@@ -6,7 +6,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/spelling.dart';
 import '../core/tr_errors.dart';
 import '../data/app_settings.dart';
-import '../data/break_reminder.dart';
 import '../data/course_repository.dart';
 import '../data/mistake_nudge.dart';
 import '../data/option_glosses.dart';
@@ -575,7 +574,6 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
         ref.read(paywallTriggerProvider).takeAfterLesson();
     if (autoPaywall) pacer.recordAutoShown();
     final duration = DateTime.now().difference(_started);
-    final takeBreak = ref.read(breakTrackerProvider).recordLesson(duration);
     final resultQuote = widget.mode == LessonMode.test ? null : _pickQuote();
     // Never on the same day as the closable paywall: one extra screen at most.
     final dueMistakes = widget.mode == LessonMode.lesson && !autoPaywall
@@ -618,7 +616,6 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
         },
       ),
       ...celebrationSteps(reward),
-      if (takeBreak) (next) => BreakReminderScreen(onContinue: next),
       if (dueMistakes.isNotEmpty)
         (next) => MistakeNudgeScreen(
           items: dueMistakes,
